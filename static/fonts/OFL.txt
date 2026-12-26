@@ -13,6 +13,9 @@ Copyright 2020 The Space Grotesk Project Authors
 Copyright 2015 the Cormorant Project Authors
 (github.com/CatharsisFonts/Cormorant)
 
+Copyright © 2017 IBM Corp. with Reserved Font Name "Plex"
+(https://github.com/IBM/plex)
+
 -------------------------------------------------------------------------------
 
 This Font Software is licensed under the SIL Open Font License, Version 1.1.

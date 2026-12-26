@@ -12,6 +12,15 @@ All notable changes to 3D ICE are recorded here. The format follows
   10.5281/zenodo.24515887 for every version and 10.5281/zenodo.24515888 for v0.4.1, which the JOSS
   draft's software reference now cites too. The README carries the DOI badge.
 
+### Fixed
+
+- The explorer pages of both editions load Space Grotesk and IBM Plex Mono from this site, as
+  the home page does its typefaces, and no longer from Google Fonts. Where Google's font host is
+  slow or out of reach, as it can be from mainland China, those pages and the home page's 3D
+  preview stayed blank until the request timed out. The font files and weights are the ones
+  Google served, so the pages look the same. `static/fonts/` and the compatibility bundle gain
+  IBM Plex Mono.
+
 ## [0.4.1] — 2026-11-24
 
 A worked example of the ISMIP6 projections to 2300 with the figure scripts of the Earth and

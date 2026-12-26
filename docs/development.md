@@ -84,7 +84,7 @@ mounted at a site root:
   `/tools/...` URLs keep working;
 - `explore/`, `zh/explore/` and `zh/tools/3D-interactive-cryosphere-explorer.html`: the
   public edition and the Chinese research page;
-- `css/`, `js/` and `fonts/`: what the home page loads.
+- `css/`, `js/` and `fonts/`: what the home page loads, and the explorer pages' typefaces.
 
 It also holds the two home pages as `home/en-US.html` and `home/zh-CN.html`, for a host that
 builds its own copy of the home page. They sit under `home/` so that mounting the bundle cannot
@@ -148,7 +148,7 @@ stops and all the public edition's words, in English and Chinese, are in
 | `static/index.html`, `static/zh/index.html` | Home pages (English and Chinese): the hero, *Explore* (the data tower with the two editions under it), the latest updates with a drawer holding all of them, the source data and feedback. |
 | `static/js/3d-ice-data-tower.js`, `3d-ice-data-tower-geometry.js` | The home page's data tower: every dataset as one layer of a turning stack, each opening its view. Its layer images are drawn by `scripts/build_home_data_tower.py`. |
 | `static/css/3d-ice-home.css`, `static/css/3d-ice-type.css`, `static/js/3d-ice-home.js` | Home-page styles, typefaces and behaviour (theme, preview videos, feedback form, language switcher). |
-| `static/fonts/` | Self-hosted Space Grotesk and Playfair Display (SIL Open Font License). |
+| `static/fonts/` | Self-hosted Space Grotesk, Playfair Display and IBM Plex Mono (SIL Open Font License). No page loads a font from another host. |
 | `static/tools/3D-interactive-cryosphere-explorer.html`, `static/zh/tools/…` | Research-edition explorer pages (English and Chinese). |
 | `static/explore/index.html`, `static/zh/explore/index.html` | Public-edition explorer pages (English and Chinese). |
 | `static/tools/js/explorer-app.js`, `static/tools/css/explorer.css` | The explorer runtime and styles that every explorer page loads. |

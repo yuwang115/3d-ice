@@ -19,7 +19,8 @@ const manifestName = "3d-ice-compat-manifest.json";
  * Files a host serves at the same paths as 3d-ice.com: both explorer editions in both
  * locales, and what the home page loads, typefaces included, so a copy of the page draws
  * the same weights. yuwang.blog mounts the bundle at its site root. The explorer pages also
- * load the analytics script, which loads no tracker on any host but 3d-ice.com.
+ * load the analytics script, which loads no tracker on any host but 3d-ice.com, and their
+ * own typefaces.
  */
 const SERVED_PATHS = Object.freeze([
   "tools",
@@ -38,6 +39,11 @@ const SERVED_PATHS = Object.freeze([
   "fonts/playfair-display-latin-ext.woff2",
   "fonts/space-grotesk-latin.woff2",
   "fonts/space-grotesk-latin-ext.woff2",
+  // The explorer pages' monospace; they share Space Grotesk with the home page.
+  "fonts/ibm-plex-mono-400-latin.woff2",
+  "fonts/ibm-plex-mono-400-latin-ext.woff2",
+  "fonts/ibm-plex-mono-500-latin.woff2",
+  "fonts/ibm-plex-mono-500-latin-ext.woff2",
 ]);
 
 /**

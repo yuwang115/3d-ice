@@ -39,6 +39,7 @@ SITE_ONLY_ASSETS = {"/js/3d-ice-analytics.js"}
 # Site furniture every host has its own copy of.
 HOST_FURNITURE = re.compile(r"^/(favicon[^/]*|apple-touch-icon[^/]*)$")
 TYPE_CSS = STATIC_DIR / "css" / "3d-ice-type.css"
+EXPLORER_CSS = STATIC_DIR / "tools" / "css" / "explorer.css"
 URL_ATTRS = ("href", "src", "poster", "data-light-src", "data-dark-src", "data-src", "data-shadow-src")
 HOME_SCRIPT = STATIC_DIR / "js" / "3d-ice-home.js"
 TOWER_SCRIPT = STATIC_DIR / "js" / "3d-ice-data-tower.js"
@@ -178,9 +179,12 @@ class TestBundledEditionPages:
         assert missing == [], f"{PurePosixPath(page.relative_to(STATIC_DIR))} references paths outside the bundle: {missing}"
 
 
-def test_the_bundle_carries_every_font_file_the_type_stylesheet_uses():
-    fonts = set(re.findall(r"url\(['\"]?(/fonts/[^'\")]+)['\"]?\)", TYPE_CSS.read_text()))
-    assert fonts, "css/3d-ice-type.css should declare the self-hosted typefaces"
+@pytest.mark.parametrize("stylesheet", [TYPE_CSS, EXPLORER_CSS], ids=["home", "explorer"])
+def test_the_bundle_carries_every_font_file_a_stylesheet_uses(stylesheet):
+    site_path = f"/{stylesheet.relative_to(STATIC_DIR).as_posix()}"
+    urls = re.findall(r"url\(['\"]?([^'\")]+\.woff2)['\"]?\)", stylesheet.read_text(encoding="utf-8"))
+    fonts = {urljoin(site_path, url) for url in urls}
+    assert fonts, f"{site_path} should declare the self-hosted typefaces"
     assert sorted(path for path in fonts if not in_bundle(path)) == []
 
 

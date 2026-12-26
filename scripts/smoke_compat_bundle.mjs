@@ -97,6 +97,9 @@ const requiredEntries = [
   "css/3d-ice-type.css",
   "fonts/playfair-display-latin.woff2",
   "fonts/space-grotesk-latin.woff2",
+  // The explorer pages' monospace typeface.
+  "fonts/ibm-plex-mono-400-latin.woff2",
+  "fonts/ibm-plex-mono-500-latin.woff2",
   "home/en-US.html",
   "home/zh-CN.html",
 ];

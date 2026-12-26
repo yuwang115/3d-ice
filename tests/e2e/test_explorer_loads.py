@@ -23,6 +23,39 @@ def page(playwright_browser, explorer_url):
         context.close()
 
 
+class TestTypefaces:
+    @pytest.mark.parametrize(
+        "path",
+        [
+            "/explore/",
+            "/zh/explore/",
+            "/tools/3D-interactive-cryosphere-explorer.html",
+            "/zh/tools/3D-interactive-cryosphere-explorer.html",
+        ],
+    )
+    def test_every_edition_takes_its_typefaces_from_this_site(self, playwright_browser, server, path):
+        """No page asks another host for anything it needs to draw its text."""
+        context = playwright_browser.new_context(viewport={"width": 1280, "height": 800})
+        try:
+            other_hosts: list[str] = []
+
+            def refuse(route):
+                other_hosts.append(route.request.url)
+                route.abort()
+
+            context.route(lambda url: url.startswith("http") and not url.startswith(f"{server}/"), refuse)
+            page = context.new_page()
+            page.goto(f"{server}{path}", wait_until="load", timeout=30_000)
+            page.wait_for_function(
+                """() => ["Space Grotesk", "IBM Plex Mono"].every((family) => [...document.fonts].some(
+                    (face) => face.family.replaceAll('"', "") === family && face.status === "loaded"))""",
+                timeout=15_000,
+            )
+            assert other_hosts == []
+        finally:
+            context.close()
+
+
 class TestExplorerLoads:
     def test_page_loads_without_errors(self, playwright_browser, explorer_url):
         context = playwright_browser.new_context(viewport={"width": 1280, "height": 800})
